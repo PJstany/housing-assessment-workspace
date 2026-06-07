@@ -1,0 +1,131 @@
+// Housing Assessment Database Schema
+// For local prototype housing casework review
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Client {
+  id          String   @id @default(cuid())
+  firstName   String
+  lastName    String
+  email       String?
+  phone       String?
+  postcode    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  applications   Application[]
+  documents      Document[]
+  extractedFacts ExtractedFacts[]
+  @@map("clients")
+}
+
+model Application {
+  id                String   @id @default(cuid())
+  clientId          String
+  residenceYears    Float?
+  familyConnection  String?
+  workConnection    String?
+  currentPostcode   String?
+  localAuthority    String?
+  circumstances     String?
+  extractionJson    String?  // JSON string of last extraction
+  sourceDocPath     String?  // path to stored original PDF (if any)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  
+  client         Client           @relation(fields: [clientId], references: [id])
+  assessments    Assessment[]
+  checklistItems ChecklistItem[]
+  extractedFacts ExtractedFacts[]
+  @@map("applications")
+}
+
+model Assessment {
+  id                String   @id @default(cuid())
+  applicationId     String
+  localConnection   String   // "pass" | "fail"
+  connectionRoute   String?  // "residence" | "family" | "work" | null
+  band              String   // "C" | "Registered"
+  reasons           String   // JSON array of reasons with policy refs
+  assessedBy        String   @default("system")
+  createdAt         DateTime @default(now())
+  
+  application Application    @relation(fields: [applicationId], references: [id])
+  emails      Email[]
+  @@map("assessments")
+}
+
+model ChecklistItem {
+  id            String   @id @default(cuid())
+  applicationId String
+  category      String   // "residence" | "family" | "work"
+  description   String
+  required      Boolean  @default(true)
+  requestedAt   DateTime @default(now())
+  receivedAt    DateTime?
+  notes         String?
+  
+  application Application @relation(fields: [applicationId], references: [id])
+  @@map("checklist_items")
+}
+
+model Document {
+  id          String   @id @default(cuid())
+  clientId    String
+  filename    String
+  originalName String
+  mimeType    String
+  size        Int
+  parsedText  String?
+  uploadedAt  DateTime @default(now())
+  
+  client Client @relation(fields: [clientId], references: [id])
+  @@map("documents")
+}
+
+model Email {
+  id           String   @id @default(cuid())
+  assessmentId String
+  type         String   // "noLocalConnection" | "eligibleBandCOrR"
+  subject      String
+  bodyRaw      String
+  bodyPolished String?
+  sentAt       DateTime?
+  createdAt    DateTime @default(now())
+  
+  assessment Assessment @relation(fields: [assessmentId], references: [id])
+  @@map("emails")
+}
+
+model PolicyRule {
+  id          String @id @default(cuid())
+  category    String // "localConnection" | "banding"
+  ruleKey     String
+  description String
+  threshold   String
+  section     String // Policy section reference
+  
+  @@unique([category, ruleKey])
+  @@map("policy_rules")
+}
+
+model ExtractedFacts {
+  id             String   @id @default(cuid())
+  clientId       String?
+  applicationId  String?
+  rawText        String
+  rawJson        String   // Raw Gemini response
+  normalizedJson String   // Processed/validated JSON
+  createdAt      DateTime @default(now())
+  
+  client      Client?      @relation(fields: [clientId], references: [id])
+  application Application? @relation(fields: [applicationId], references: [id])
+  @@map("extracted_facts")
+}

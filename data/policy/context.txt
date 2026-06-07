@@ -1,0 +1,6 @@
+Housing Assessment Workspace - Generic Placeholder Policy Context
+
+This local prototype uses configurable placeholder thresholds for casework review.
+It must not be used for live council decisions without policy, legal, and officer validation.
+
+AI extraction must extract draft facts only. It must not decide eligibility, local connection, banding, or priority.
