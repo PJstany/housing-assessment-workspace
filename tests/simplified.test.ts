@@ -28,7 +28,7 @@ describe('Housing Assessment Rules', () => {
     it('should pass family route when residence fails but family qualifies', () => {
       const result = assessLocalConnection({
         residenceYears: 1,
-        familyConnection: 'My mother has lived at 123 Main Street for 6 years',
+        familyConnection: 'My mother has lived in the local authority area for 6 years',
         localAuthority: 'Example Local Authority'
       })
       

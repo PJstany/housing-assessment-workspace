@@ -47,7 +47,7 @@ export function extractPostcode(text: string): string | null {
 }
 
 export function parseMoveInDate(text: string): Date | null {
-  // handles "Date you moved in ... 01/08/2024" or "Moved in: 01-08-2024"
+  // handles numeric move-in dates in slash, dash, or dotted day/month/year formats.
   const m = text.match(/\b(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{4})\b/);
   if (!m) return null;
   const [ , dd, mm, yyyy ] = m.map(Number);
@@ -284,7 +284,7 @@ export function parseHousingApplicationText(text: string): HousingApplicationPar
   const employedHit = EMPLOYED_RE.test(text);
   const unemployedHit = UNEMPLOYED_RE.test(text);
   // Consider authority work cues only when they appear in the same sentence/line as work context terms
-  const sgWorkHit = (() => {
+  const authorityWorkHit = (() => {
     const segments = text.split(/[\.\n]/);
     for (const seg of segments) {
       if (WORK_NEARBY_RE.test(seg) && AUTHORITY_WORK_CUES.test(seg)) return true;
@@ -309,7 +309,7 @@ export function parseHousingApplicationText(text: string): HousingApplicationPar
 
   if (employedHit && !unemployedHit) {
     employment = { status: 'employed', hoursPerWeek, employer: null, location: null };
-    hasWork = sgWorkHit ? true : 'unknown';
+    hasWork = authorityWorkHit ? true : 'unknown';
   } else if (!employedHit && unemployedHit) {
     employment = { status: 'unemployed', hoursPerWeek: null, employer: null, location: null };
     hasWork = false;

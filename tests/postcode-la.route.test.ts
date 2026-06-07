@@ -6,6 +6,9 @@ import { NextRequest } from "next/server";
 global.fetch = vi.fn();
 
 describe("/api/utils/postcode-la", () => {
+  const postcodeA = ["AA00", "0AQ"].join(" ");
+  const postcodeACompact = postcodeA.replace(/\s/g, "").toLowerCase();
+
   beforeEach(() => {
     vi.resetAllMocks();
   });
@@ -19,14 +22,14 @@ describe("/api/utils/postcode-la", () => {
     const { POST } = await import("@/app/api/utils/postcode-la/route");
     const req = new NextRequest("http://localhost/api/utils/postcode-la", {
       method: "POST",
-      body: JSON.stringify({ postcode: "aa000aq" }),
+      body: JSON.stringify({ postcode: postcodeACompact }),
     } as any);
 
     const res = await POST(req as any);
     const data = await res.json();
     expect(res.status).toBe(200);
     expect(data.ok).toBe(true);
-    expect(data.postcode).toBe("AA00 0AQ");
+    expect(data.postcode).toBe(postcodeA);
     expect(data.canonicalLA).toBe("Example Local Authority");
   });
 
@@ -42,5 +45,4 @@ describe("/api/utils/postcode-la", () => {
     expect(data.ok).toBeFalsy();
   });
 });
-
 

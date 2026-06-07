@@ -474,7 +474,7 @@ export default function NewCasePage() {
                   value={formData.postcode}
                   onChange={(e) => handleInputChange('postcode', e.target.value)}
                   onBlur={(e) => handlePostcodeBlur(e.target.value)}
-                  placeholder="e.g. AA00 0AA"
+                  placeholder="Enter postcode"
                 />
               </div>
             </CardContent>
@@ -511,7 +511,7 @@ export default function NewCasePage() {
                       handleInputChange('currentPostcode', e.target.value)
                       handlePostcodeBlur(e.target.value)
                     }}
-                    placeholder="e.g. AA00 0AA"
+                    placeholder="Enter postcode"
                   />
                 </div>
               </div>

@@ -6,7 +6,7 @@ describe('Local Connection Assessment', () => {
     it('should pass with 2+ years residence', () => {
       const result = assessLocalConnection({
         residenceYears: 2.5,
-        currentPostcode: 'AA00 0AA',
+        currentPostcode: 'TEST_POSTCODE_A',
         localAuthority: 'Example Local Authority'
       })
 
@@ -18,7 +18,7 @@ describe('Local Connection Assessment', () => {
     it('should fail with less than 2 years residence', () => {
       const result = assessLocalConnection({
         residenceYears: 1.8,
-        currentPostcode: 'AA00 0AA',
+        currentPostcode: 'TEST_POSTCODE_A',
         localAuthority: 'Example Local Authority'
       })
 
@@ -30,7 +30,7 @@ describe('Local Connection Assessment', () => {
     it('should fail with exactly 2 years (boundary test)', () => {
       const result = assessLocalConnection({
         residenceYears: 2.0,
-        currentPostcode: 'AA00 0AA',
+        currentPostcode: 'TEST_POSTCODE_A',
         localAuthority: 'Example Local Authority'
       })
 
@@ -43,8 +43,8 @@ describe('Local Connection Assessment', () => {
     it('should pass with valid family connection', () => {
       const result = assessLocalConnection({
         residenceYears: 0.5,
-        familyConnection: 'My mother has lived in Example Local Authority for 6 years at 123 Main Street',
-        currentPostcode: 'AA00 0AA',
+        familyConnection: 'My mother has lived in Example Local Authority for 6 years at Example Street',
+        currentPostcode: 'TEST_POSTCODE_A',
         localAuthority: 'Example Local Authority'
       })
 
@@ -57,7 +57,7 @@ describe('Local Connection Assessment', () => {
       const result = assessLocalConnection({
         residenceYears: 0.5,
         familyConnection: 'None reported',
-        currentPostcode: 'AA00 0AA',
+        currentPostcode: 'TEST_POSTCODE_A',
         localAuthority: 'Example Local Authority'
       })
 
@@ -69,7 +69,7 @@ describe('Local Connection Assessment', () => {
       const result = assessLocalConnection({
         residenceYears: 0.5,
         familyConnection: 'Mother',
-        currentPostcode: 'AA00 0AA',
+        currentPostcode: 'TEST_POSTCODE_A',
         localAuthority: 'Example Local Authority'
       })
 
@@ -84,7 +84,7 @@ describe('Local Connection Assessment', () => {
         residenceYears: 0.5,
         familyConnection: 'None',
         workConnection: 'Permanent employment at Example Local Authority Council, 40 hours per week, 18-month contract',
-        currentPostcode: 'AA00 0AA',
+        currentPostcode: 'TEST_POSTCODE_A',
         localAuthority: 'Example Local Authority'
       })
 
@@ -98,7 +98,7 @@ describe('Local Connection Assessment', () => {
         residenceYears: 0.5,
         familyConnection: 'None',
         workConnection: 'No permanent work',
-        currentPostcode: 'AA00 0AA',
+        currentPostcode: 'TEST_POSTCODE_A',
         localAuthority: 'Example Local Authority'
       })
 
@@ -131,7 +131,7 @@ describe('Local Connection Assessment', () => {
     it('should fail if not in Example Local Authority', () => {
       const result = assessLocalConnection({
         residenceYears: 5,
-        currentPostcode: 'YY00 0YY',
+        currentPostcode: 'TEST_POSTCODE_B',
         localAuthority: 'Other Authority'
       })
 
@@ -143,7 +143,7 @@ describe('Local Connection Assessment', () => {
     it('should process assessment if in Example Local Authority', () => {
       const result = assessLocalConnection({
         residenceYears: 3,
-        currentPostcode: 'AA00 0AA',
+        currentPostcode: 'TEST_POSTCODE_A',
         localAuthority: 'Example Local Authority'
       })
 
@@ -158,7 +158,7 @@ describe('Local Connection Assessment', () => {
         residenceYears: 3,
         familyConnection: 'Mother lived here for 6 years',
         workConnection: 'Contract work here for 2 years',
-        currentPostcode: 'AA00 0AA',
+        currentPostcode: 'TEST_POSTCODE_A',
         localAuthority: 'Example Local Authority'
       })
 
@@ -169,8 +169,8 @@ describe('Local Connection Assessment', () => {
     it('should fallback to family route when residence fails', () => {
       const result = assessLocalConnection({
         residenceYears: 1,
-        familyConnection: 'Mother lived here for 6 years at 123 Main Street',
-        currentPostcode: 'AA00 0AA',
+        familyConnection: 'Mother lived here for 6 years at Example Street',
+        currentPostcode: 'TEST_POSTCODE_A',
         localAuthority: 'Example Local Authority'
       })
 
@@ -183,7 +183,7 @@ describe('Local Connection Assessment', () => {
         residenceYears: 1,
         familyConnection: 'None',
         workConnection: 'Full-time contract at local council for 18 months',
-        currentPostcode: 'AA00 0AA',
+        currentPostcode: 'TEST_POSTCODE_A',
         localAuthority: 'Example Local Authority'
       })
 
@@ -195,7 +195,7 @@ describe('Local Connection Assessment', () => {
   describe('Edge Cases', () => {
     it('should handle missing residence years', () => {
       const result = assessLocalConnection({
-        currentPostcode: 'AA00 0AA',
+        currentPostcode: 'TEST_POSTCODE_A',
         localAuthority: 'Example Local Authority'
       })
 
@@ -208,7 +208,7 @@ describe('Local Connection Assessment', () => {
         residenceYears: 1,
         familyConnection: '',
         workConnection: '',
-        currentPostcode: 'AA00 0AA',
+        currentPostcode: 'TEST_POSTCODE_A',
         localAuthority: 'Example Local Authority'
       })
 

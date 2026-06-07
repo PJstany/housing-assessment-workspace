@@ -119,7 +119,7 @@ export default function PendingWorkNotice({ baseline, onResolved }: Props) {
               type="text"
               value={postcode}
               onChange={(e) => setPostcode(e.target.value)}
-              placeholder="e.g. AA00 0AQ"
+              placeholder="Enter postcode"
             />
             <button
               type="button"

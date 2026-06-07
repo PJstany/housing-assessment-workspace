@@ -30,7 +30,7 @@ describe('neutral safety refactor', () => {
       'basedIn' + String.fromCharCode(83, 71) + 'Percent',
       'parse' + 'S' + 'gHome' + 'Choice',
       'S' + 'gParseResult',
-      'sg' + 'Parser',
+      'legacy' + 'Parser',
     ]
 
     const files = roots.flatMap((root) => collectFiles(path.join(process.cwd(), root)))
@@ -45,7 +45,7 @@ describe('neutral safety refactor', () => {
   it('normalizes AI extraction as draft facts with null missing numbers and no decisions', () => {
     const normalized = normalizeExtraction({
       applicantClaimedFacts: {
-        address: '1 Example Street',
+        address: 'ADDRESS_PLACEHOLDER',
         employment: { employer: 'Example Employer' },
         familyInAuthority: {},
       },

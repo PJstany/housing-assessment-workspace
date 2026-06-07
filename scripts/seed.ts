@@ -18,7 +18,7 @@ async function main() {
       lastName: 'Example',
       email: 'null',
       phone: 'null',
-      postcode: 'AA00 0AA'
+      postcode: 'POSTCODE_PLACEHOLDER'
     }
   })
 
@@ -28,7 +28,7 @@ async function main() {
       residenceYears: 1.8, // Nearly 2 years
       familyConnection: 'None reported',
       workConnection: 'No permanent work',
-      currentPostcode: 'AA00 0AA',
+      currentPostcode: 'POSTCODE_PLACEHOLDER',
       localAuthority: 'Example Local Authority',
       circumstances: 'Currently living in overcrowded accommodation'
     }
