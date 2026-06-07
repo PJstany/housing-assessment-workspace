@@ -35,6 +35,8 @@ yarn-error.log*
 
 # local data and credentials
 data/*.db
+data/*.sqlite
+data/*.sqlite3
 service-account-key.json
 credentials.json
 
@@ -50,3 +52,5 @@ next-env.d.ts
 # IDE and local databases
 .idea/
 prisma/data/*.db
+prisma/data/*.sqlite
+prisma/data/*.sqlite3

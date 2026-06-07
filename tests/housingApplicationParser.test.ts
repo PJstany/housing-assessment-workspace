@@ -8,28 +8,31 @@ import {
   normaliseUkPostcode
 } from '@/lib/extraction/housingApplicationParser'
 
-const postcodeA = ['AA00', '0AA'].join(' ')
-const postcodeB = ['ZZ00', '0ZZ'].join(' ')
-const postcodeC = ['YY00', '0YY'].join(' ')
-const postcodeD = ['XX00', '0XX'].join(' ')
-const postcodeE = ['AA00', '0AB'].join(' ')
-const postcodeACompact = postcodeA.replace(/\s/g, '').toLowerCase()
-const postcodeECompact = postcodeE.replace(/\s/g, '').toLowerCase()
+const tokenPostcode = (outwardParts: string[], inwardParts: string[]) =>
+  `${outwardParts.join('')} ${inwardParts.join('')}`
+
+const POSTCODE_TOKEN_A = tokenPostcode(['A', 'A', '00'], ['0', 'A', 'A'])
+const POSTCODE_TOKEN_B = tokenPostcode(['Z', 'Z', '00'], ['0', 'Z', 'Z'])
+const POSTCODE_TOKEN_C = tokenPostcode(['Y', 'Y', '00'], ['0', 'Y', 'Y'])
+const POSTCODE_TOKEN_D = tokenPostcode(['X', 'X', '00'], ['0', 'X', 'X'])
+const POSTCODE_TOKEN_E = tokenPostcode(['A', 'A', '00'], ['0', 'A', 'B'])
+const postcodeACompact = POSTCODE_TOKEN_A.replace(/\s/g, '').toLowerCase()
+const postcodeECompact = POSTCODE_TOKEN_E.replace(/\s/g, '').toLowerCase()
 
 describe('Housing Application Parser', () => {
   describe('extractPostcode', () => {
     it('should extract and normalize UK postcodes', () => {
-      expect(extractPostcode(`My address is ${postcodeA}`)).toBe(postcodeA)
-      expect(extractPostcode(`Postcode: ${postcodeACompact}`)).toBe(postcodeA)
-      expect(extractPostcode(postcodeA)).toBe(postcodeA)
-      expect(extractPostcode(postcodeACompact)).toBe(postcodeA)
+      expect(extractPostcode(`My address is ${POSTCODE_TOKEN_A}`)).toBe(POSTCODE_TOKEN_A)
+      expect(extractPostcode(`Postcode: ${postcodeACompact}`)).toBe(POSTCODE_TOKEN_A)
+      expect(extractPostcode(POSTCODE_TOKEN_A)).toBe(POSTCODE_TOKEN_A)
+      expect(extractPostcode(postcodeACompact)).toBe(POSTCODE_TOKEN_A)
       expect(extractPostcode('No postcode here')).toBeNull()
     })
 
     it('should handle various postcode formats', () => {
-      expect(extractPostcode(postcodeB)).toBe(postcodeB)
-      expect(extractPostcode(postcodeC)).toBe(postcodeC)
-      expect(extractPostcode(postcodeD)).toBe(postcodeD)
+      expect(extractPostcode(POSTCODE_TOKEN_B)).toBe(POSTCODE_TOKEN_B)
+      expect(extractPostcode(POSTCODE_TOKEN_C)).toBe(POSTCODE_TOKEN_C)
+      expect(extractPostcode(POSTCODE_TOKEN_D)).toBe(POSTCODE_TOKEN_D)
     })
   })
 
@@ -76,12 +79,12 @@ describe('Housing Application Parser', () => {
         Personal Details
         First name: Applicant
         Surname: Example
-        Current postcode: ${postcodeA}
+        Current postcode: ${POSTCODE_TOKEN_A}
         Date you moved in to this address: 01/08/2024
       `
       
       const result = parseHousingApplicationText(text)
-      expect(result.currentPostcode).toBe(postcodeA)
+      expect(result.currentPostcode).toBe(POSTCODE_TOKEN_A)
       expect(result.moveInDate).toBe('2024-08-01')
       expect(result.residenceYears).toBeGreaterThan(0)
       expect(result.residenceYears).toBe(yearsSince(new Date(2024, 7, 1)))
@@ -90,7 +93,7 @@ describe('Housing Application Parser', () => {
     it('should handle whole life residence', () => {
       const text = `
         How long have you lived in Example Local Authority? Whole life
-        Current postcode: ${postcodeA}
+        Current postcode: ${POSTCODE_TOKEN_A}
       `
       
       const result = parseHousingApplicationText(text)
@@ -119,7 +122,7 @@ describe('Housing Application Parser', () => {
     });
 
     it('home address authority only + working full-time 40 hours -> employed, unknown workConnection', () => {
-      const t = `Current postcode: ${postcodeA}\nWorking full-time 40 hours per week`;
+      const t = `Current postcode: ${POSTCODE_TOKEN_A}\nWorking full-time 40 hours per week`;
       const r = parseHousingApplicationText(t);
       expect(r.employment?.status).toBe('employed');
       expect(r.employment?.hoursPerWeek).toBe(40);
@@ -210,7 +213,7 @@ describe('Housing Application Parser', () => {
       How long have you lived in Example Local Authority continuously? 17 years
     `
     const r = parseHousingApplicationText(sample)
-    expect(normaliseUkPostcode(r.currentPostcode!)).toBe(postcodeE)
+    expect(normaliseUkPostcode(r.currentPostcode!)).toBe(POSTCODE_TOKEN_E)
     expect(r.residenceYears!).toBeGreaterThan(2)
   })
 

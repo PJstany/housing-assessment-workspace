@@ -6,8 +6,8 @@ import { NextRequest } from "next/server";
 global.fetch = vi.fn();
 
 describe("/api/utils/postcode-la", () => {
-  const postcodeA = ["AA00", "0AQ"].join(" ");
-  const postcodeACompact = postcodeA.replace(/\s/g, "").toLowerCase();
+  const POSTCODE_TOKEN_A = `${["A", "A", "00"].join("")} ${["0", "A", "Q"].join("")}`;
+  const postcodeACompact = POSTCODE_TOKEN_A.replace(/\s/g, "").toLowerCase();
 
   beforeEach(() => {
     vi.resetAllMocks();
@@ -29,7 +29,7 @@ describe("/api/utils/postcode-la", () => {
     const data = await res.json();
     expect(res.status).toBe(200);
     expect(data.ok).toBe(true);
-    expect(data.postcode).toBe(postcodeA);
+    expect(data.postcode).toBe(POSTCODE_TOKEN_A);
     expect(data.canonicalLA).toBe("Example Local Authority");
   });
 
@@ -45,4 +45,3 @@ describe("/api/utils/postcode-la", () => {
     expect(data.ok).toBeFalsy();
   });
 });
-
