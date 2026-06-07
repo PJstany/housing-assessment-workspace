@@ -69,3 +69,7 @@ Missing numbers must be `null` unless zero is explicitly evidenced. AI extractio
 - The default policy values are placeholders for local review workflows.
 - Generated emails are drafts and require officer review before use.
 - Any operational deployment requires validated policy configuration, legal review, privacy review, and officer sign-off.
+
+## License
+
+MIT License.
