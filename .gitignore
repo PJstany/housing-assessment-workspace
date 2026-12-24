@@ -69,3 +69,39 @@ prisma/data/*.sqlite3
 *.sqlite-*
 *.sqlite3
 *.sqlite3-*
+
+# photos and scans
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.heif
+*.tif
+*.tiff
+*.gif
+*.bmp
+*.webp
+
+# spreadsheets
+*.xls
+*.xlsx
+*.xlsm
+*.xlsb
+*.csv
+*.tsv
+*.ods
+*.numbers
+
+# saved emails, notes, other documents and zipped folders
+*.eml
+*.emlx
+*.msg
+*.txt
+*.rtf
+*.rtfd
+*.odt
+*.pages
+*.zip
+
+# the app's own placeholder policy text
+!/data/policy/context.txt
